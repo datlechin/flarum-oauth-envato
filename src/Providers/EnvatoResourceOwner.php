@@ -1,58 +1,63 @@
 <?php
 
+/*
+ * This file is part of datlechin/flarum-oauth-envato.
+ *
+ * Copyright (c) 2023 Ngo Quoc Dat.
+ *
+ * For the full copyright and license information, please view the LICENSE.md
+ * file that was distributed with this source code.
+ */
+
 namespace Datlechin\OAuthEnvato\Providers;
 
 use League\OAuth2\Client\Provider\ResourceOwnerInterface;
-use League\OAuth2\Client\Tool\ArrayAccessorTrait;
 
 class EnvatoResourceOwner implements ResourceOwnerInterface
 {
-    use ArrayAccessorTrait;
-
-    protected array $response;
-
-    public function __construct(array $response)
-    {
-        $this->response = $response;
+    /**
+     * @param array<string, mixed> $response The `/whoami` response, with
+     *                                        `email`, `username` and `account` added
+     */
+    public function __construct(
+        protected array $response
+    ) {
     }
 
-    public function getId(): ?string
+    public function getId(): string
     {
-        return $this->getValueByKey($this->response, 'id');
+        $id = $this->response['userId'] ?? null;
+
+        return is_scalar($id) ? (string) $id : '';
     }
 
-    public function getEmail(): string
+    public function getEmail(): ?string
     {
-        return $this->getValueByKey($this->response, 'email');
+        return $this->string($this->response['email'] ?? null);
     }
 
-    public function getName(): string
+    public function getUsername(): ?string
     {
-        return sprintf('%s %s', $this->getFirstName(), $this->getLastName());
+        return $this->string($this->response['username'] ?? null);
     }
 
-    public function getImageUrl(): string
+    public function getImageUrl(): ?string
     {
-        return $this->getValueByKey($this->response, 'account.image');
+        $account = $this->response['account'] ?? null;
+
+        return is_array($account) ? $this->string($account['image'] ?? null) : null;
     }
 
-    public function getFirstName(): string
-    {
-        return $this->getValueByKey($this->response, 'firstname');
-    }
-
-    public function getLastName(): string
-    {
-        return $this->getValueByKey($this->response, 'surname');
-    }
-
-    public function getUsername(): string
-    {
-        return $this->getValueByKey($this->response, 'username');
-    }
-
+    /**
+     * @return array<string, mixed>
+     */
     public function toArray(): array
     {
         return $this->response;
+    }
+
+    private function string(mixed $value): ?string
+    {
+        return is_string($value) && $value !== '' ? $value : null;
     }
 }
