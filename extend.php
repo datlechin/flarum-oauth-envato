@@ -17,12 +17,12 @@ use FoF\OAuth\Extend\RegisterProvider;
 
 return [
     (new Extend\Frontend('admin'))
-        ->js(__DIR__ . '/js/dist/admin.js'),
+        ->js(__DIR__.'/js/dist/admin.js'),
 
     (new Extend\Frontend('forum'))
-        ->css(__DIR__ . '/less/forum.less'),
+        ->css(__DIR__.'/less/forum.less'),
 
-    new Extend\Locales(__DIR__ . '/locale'),
+    new Extend\Locales(__DIR__.'/locale'),
 
-    (new RegisterProvider(Envato::class)),
+    new RegisterProvider(Envato::class),
 ];

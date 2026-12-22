@@ -1,14 +1,21 @@
-name: Log in With Envato JS
+name: Log in with Envato JS
 
 on: [workflow_dispatch, push, pull_request]
 
+# The build job commits the compiled bundles back to the main branch.
+permissions:
+  contents: write
+
 jobs:
   run:
-    uses: flarum/framework/.github/workflows/REUSABLE_frontend.yml@main
+    uses: flarum/framework/.github/workflows/REUSABLE_frontend.yml@2.x
     with:
       enable_bundlewatch: false
       enable_prettier: true
-      enable_typescript: false
+      enable_typescript: true
+
+      # typescript-coverage-report does not support TypeScript 5.
+      type_coverage_script: ''
 
       frontend_directory: ./js
       backend_directory: .
