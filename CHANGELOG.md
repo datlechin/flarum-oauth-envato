@@ -9,11 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **Breaking:** Requires Flarum 2.0 and FoF OAuth 2.0.
-- The Envato user ID is read from `/whoami`, so the app no longer needs the account profile permission to log in. Existing links keep working.
+- The Envato app no longer needs the account profile permission to log in.
 
 ### Removed
 
 - **Breaking:** `EnvatoResourceOwner::getName()`, `getFirstName()` and `getLastName()`.
+- **Breaking:** `EnvatoProvider::getResourceOwnerEmail()`, `getResourceOwnerUsername()`, `getResourceOwnerWhoAmI()` and their `*Url()` methods.
 
 ### Fixed
 
