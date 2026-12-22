@@ -1,6 +1,6 @@
 # Log in with Envato
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-oauth-envato.svg)](https://packagist.org/packages/datlechin/flarum-oauth-envato) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-oauth-envato.svg)](https://packagist.org/packages/datlechin/flarum-oauth-envato)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-oauth-envato.svg)](https://packagist.org/packages/datlechin/flarum-oauth-envato) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-oauth-envato.svg)](https://packagist.org/packages/datlechin/flarum-oauth-envato) [![Sponsor](https://img.shields.io/github/sponsors/datlechin?logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/datlechin)
 
 A [Flarum](https://flarum.org) extension. Adds Envato as a log in provider to [FoF OAuth](https://github.com/FriendsOfFlarum/oauth).
 
@@ -31,6 +31,10 @@ php flarum cache:clear
 2. In the admin, open **FoF OAuth**, enable Envato and enter the client ID and client secret.
 
 Envato does not say whether an email address is verified, so new members confirm theirs by email. If a forum account already uses the address, the member is asked to log in and link Envato instead.
+
+## Sponsors
+
+If this extension is useful to you, you can sponsor the work via [GitHub Sponsors](https://github.com/sponsors/datlechin) or [Buy Me a Coffee](https://buymeacoffee.com/ngoquocdat).
 
 ## Links
 
